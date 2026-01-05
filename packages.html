@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Using Packages in Flutter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>📦 Using Packages in Flutter</h1>
+
+    <section>
+        <h2>🔍 What Are Packages?</h2>
+        <p>Packages are reusable libraries and tools created by the Flutter community or official teams. They help you add features like state management, HTTP requests, camera access, and more without writing everything from scratch.</p>
+    </section>
+
+    <section>
+        <h2>📚 Where to Find Packages</h2>
+        <p>The main source is <a href="https://pub.dev/" target="_blank">pub.dev</a> — Flutter's official package repository.</p>
+        <p>Each package includes install instructions, API docs, and example usage.</p>
+    </section>
+
+    <section>
+        <h2>📦 How to Add a Package</h2>
+        <ol>
+            <li>Open your <code>pubspec.yaml</code> file.</li>
+            <li>Add the package under <code>dependencies:</code>.</li>
+            <li>Run <code>flutter pub get</code> in your terminal or use your IDE’s tools.</li>
+        </ol>
+
+        <pre class="code-block">
+dependencies:
+  http: ^0.13.6
+      </pre>
+    </section>
+
+    <section>
+        <h2>🛠 Using the Package in Code</h2>
+        <pre class="code-block">
+import 'package:http/http.dart' as http;
+
+void fetchData() async {
+  final response = await http.get(Uri.parse('https://jsonplaceholder.typicode.com/posts'));
+  if (response.statusCode == 200) {
+    print(response.body);
+  }
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔥 Popular Flutter Packages</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Package</th>
+                <th>Description</th>
+                <th>Use Case</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><a href="https://pub.dev/packages/http" target="_blank">http</a></td>
+                <td>Perform network requests</td>
+                <td>API communication</td>
+            </tr>
+            <tr>
+                <td><a href="https://pub.dev/packages/provider" target="_blank">provider</a></td>
+                <td>State management</td>
+                <td>Manage app state</td>
+            </tr>
+            <tr>
+                <td><a href="https://pub.dev/packages/shared_preferences" target="_blank">shared_preferences</a></td>
+                <td>Local key-value storage</td>
+                <td>Save user settings</td>
+            </tr>
+            <tr>
+                <td><a href="https://pub.dev/packages/image_picker" target="_blank">image_picker</a></td>
+                <td>Pick images from gallery/camera</td>
+                <td>Profile uploads</td>
+            </tr>
+            <tr>
+                <td><a href="https://pub.dev/packages/url_launcher" target="_blank">url_launcher</a></td>
+                <td>Open external apps/links</td>
+                <td>Open websites, call phone</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>⚠️ Tips for Managing Packages</h2>
+        <ul>
+            <li>Always use specific versions to avoid sudden updates breaking your app.</li>
+            <li>Check if the package is null-safe.</li>
+            <li>Read the popularity, pub score, and last updated date.</li>
+            <li>Use <code>flutter pub outdated</code> to see old dependencies.</li>
+            <li>Use <code>dependency_overrides</code> carefully when resolving version conflicts.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📦 Using Packages with Platform Features</h2>
+        <p>Some packages like <code>camera</code>, <code>geolocator</code>, or <code>permission_handler</code> require platform setup:</p>
+        <ul>
+            <li>Android: Edit <code>AndroidManifest.xml</code></li>
+            <li>iOS: Edit <code>Info.plist</code> and request permissions</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🔗 Additional Resources</h2>
+        <ul>
+            <li><a href="https://pub.dev/" target="_blank">pub.dev — Official Package Repository</a></li>
+            <li><a href="https://docs.flutter.dev/packages-and-plugins/using-packages" target="_blank">Flutter Docs: Using Packages</a></li>
+            <li><a href="https://flutter.dev/docs/development/packages-and-plugins/developing-packages" target="_blank">Creating Your Own Package</a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

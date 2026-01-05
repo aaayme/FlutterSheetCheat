@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Basics & Getting Started</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>🚀 Flutter Basics & Getting Started</h1>
+
+    <section>
+        <h2>📦 What is Flutter?</h2>
+        <p>
+            Flutter is an open-source UI software development toolkit created by Google. It allows you to build beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.
+        </p>
+        <ul>
+            <li>Language: Dart</li>
+            <li>Fast hot reload</li>
+            <li>Customizable widgets</li>
+            <li>Cross-platform (iOS, Android, Web, Desktop)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🧰 Getting Started</h2>
+        <p>To start using Flutter, follow these steps:</p>
+        <ol>
+            <li>Download Flutter SDK from <a href="https://flutter.dev/docs/get-started/install" target="_blank">flutter.dev</a></li>
+            <li>Add Flutter to your PATH</li>
+            <li>Run <code>flutter doctor</code> to check for environment issues</li>
+            <li>Install an editor (VS Code, Android Studio)</li>
+            <li>Create a new project: <code>flutter create my_app</code></li>
+            <li>Run the app: <code>flutter run</code></li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>📁 Project Structure</h2>
+        <p>A typical Flutter project has the following structure:</p>
+
+        <pre class="code-block">
+my_app/
+ ├─ lib/
+ │   ├─ main.dart        // Entry point
+ │   ├─ screens/         // Screens or pages
+ │   ├─ widgets/         // Reusable widgets
+ │   └─ models/          // Data models
+ ├─ assets/              // Images, fonts, etc.
+ ├─ pubspec.yaml         // Metadata & dependencies
+ ├─ android/             // Android-specific config
+ └─ ios/                 // iOS-specific config
+      </pre>
+    </section>
+
+    <section>
+        <h2>✨ Basic Example: Hello World</h2>
+        <pre class="code-block">
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Hello Flutter')),
+        body: Center(child: Text('Hello World')),
+      ),
+    );
+  }
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>📚 Common Commands</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Command</th>
+                <th>Description</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>flutter create my_app</code></td>
+                <td>Creates a new project</td>
+            </tr>
+            <tr>
+                <td><code>flutter run</code></td>
+                <td>Runs the app on a connected device</td>
+            </tr>
+            <tr>
+                <td><code>flutter build apk</code></td>
+                <td>Builds a release APK</td>
+            </tr>
+            <tr>
+                <td><code>flutter pub get</code></td>
+                <td>Fetches dependencies</td>
+            </tr>
+            <tr>
+                <td><code>flutter doctor</code></td>
+                <td>Diagnoses issues with your setup</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>🔗 Resources</h2>
+        <ul>
+            <li><a href="https://flutter.dev/docs" target="_blank">Flutter Official Docs</a></li>
+            <li><a href="https://dart.dev" target="_blank">Dart Language Docs</a></li>
+            <li><a href="https://pub.dev" target="_blank">Pub Package Manager</a></li>
+            <li><a href="https://flutlab.io/" target="_blank">FlutLab (Online IDE)</a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

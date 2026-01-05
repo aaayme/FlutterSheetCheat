@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Deployment Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>📦 Flutter Deployment Guide</h1>
+
+    <section>
+        <h2>📱 Android Deployment</h2>
+        <ol>
+            <li>Update your app version in <code>pubspec.yaml</code>:</li>
+            <pre class="code-block">
+version: 1.0.0+1
+        </pre>
+
+            <li>Build release APK or AAB:</li>
+            <pre class="code-block">
+flutter build apk --release
+flutter build appbundle --release
+        </pre>
+
+            <li>Sign your app:
+                <ul>
+                    <li>Create a key: <code>keytool -genkey ...</code></li>
+                    <li>Add key info in <code>android/key.properties</code></li>
+                    <li>Update <code>build.gradle</code> for signing config</li>
+                </ul>
+            </li>
+
+            <li>Upload <code>.aab</code> to Google Play Console</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>🍎 iOS Deployment</h2>
+        <p>Requires macOS and Xcode.</p>
+        <ol>
+            <li>Open <code>ios/Runner.xcworkspace</code> in Xcode</li>
+            <li>Update your bundle ID, display name, version</li>
+            <li>Ensure provisioning profile and certificates are set</li>
+            <li>Archive and upload via Xcode or <code>flutter build ipa</code></li>
+            <li>Use TestFlight to distribute for testing</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>🌐 Web Deployment</h2>
+        <p>Flutter supports building progressive web apps.</p>
+
+        <ol>
+            <li>Enable web support (Flutter 2+)</li>
+            <li>Build the web app:</li>
+            <pre class="code-block">
+flutter build web
+        </pre>
+            <li>The output will be in <code>/build/web</code></li>
+            <li>Upload contents to any static host like:
+                <ul>
+                    <li><a href="https://vercel.com/" target="_blank">Vercel</a></li>
+                    <li><a href="https://firebase.google.com/docs/hosting" target="_blank">Firebase Hosting</a></li>
+                    <li><a href="https://pages.github.com/" target="_blank">GitHub Pages</a></li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>🖥 Desktop Deployment</h2>
+        <p>Flutter supports Windows, macOS, and Linux.</p>
+        <pre class="code-block">
+flutter build windows
+flutter build macos
+flutter build linux
+      </pre>
+        <p>You can zip the output and distribute it, or use platforms like:</p>
+        <ul>
+            <li><a href="https://itch.io/" target="_blank">itch.io</a></li>
+            <li><a href="https://snapcraft.io/" target="_blank">Snap Store</a></li>
+            <li><a href="https://flathub.org/" target="_blank">Flathub</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🚀 Common Build Commands</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Command</th>
+                <th>Platform</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>flutter build apk</code></td>
+                <td>Android APK</td>
+            </tr>
+            <tr>
+                <td><code>flutter build appbundle</code></td>
+                <td>Android AAB (Play Store)</td>
+            </tr>
+            <tr>
+                <td><code>flutter build ios</code></td>
+                <td>iOS</td>
+            </tr>
+            <tr>
+                <td><code>flutter build web</code></td>
+                <td>Web</td>
+            </tr>
+            <tr>
+                <td><code>flutter build windows</code></td>
+                <td>Windows Desktop</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>🧠 Deployment Tips</h2>
+        <ul>
+            <li>Test release builds on real devices before publishing</li>
+            <li>Use `flutter clean` if strange build issues occur</li>
+            <li>Minimize app size: remove unused assets & code</li>
+            <li>Use Firebase Crashlytics or Sentry for error tracking</li>
+            <li>Obfuscate and shrink your release build:
+                <pre class="code-block">
+flutter build apk --release --obfuscate --split-debug-info=build/symbols
+          </pre>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🔗 Resources</h2>
+        <ul>
+            <li><a href="https://docs.flutter.dev/deployment" target="_blank">Flutter Official Deployment Docs</a></li>
+            <li><a href="https://developer.android.com/studio/publish" target="_blank">Android Publishing Guide</a></li>
+            <li><a href="https://developer.apple.com/testflight/" target="_blank">TestFlight for iOS</a></li>
+            <li><a href="https://firebase.google.com/docs/hosting" target="_blank">Firebase Hosting</a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flutter Navigation Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main class="content">
+    <h1>🧭 Flutter Navigation (Routing & Pages)</h1>
+
+    <section>
+        <h2>📍 Basic Navigation (Imperative)</h2>
+        <p>The simplest way to navigate between screens is by using the Navigator API directly:</p>
+        <pre class="code-block">
+// Navigate to a new page
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => SecondPage()),
+);
+
+// Go back
+Navigator.pop(context);
+      </pre>
+
+        <h3>Example:</h3>
+        <pre class="code-block">
+// main.dart
+void main() {
+  runApp(MaterialApp(home: FirstPage()));
+}
+
+class FirstPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("First Page")),
+      body: Center(
+        child: ElevatedButton(
+          child: Text("Go to Second Page"),
+          onPressed: () {
+            Navigator.push(context,
+              MaterialPageRoute(builder: (context) => SecondPage()));
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class SecondPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Second Page")),
+      body: Center(
+        child: ElevatedButton(
+          child: Text("Go Back"),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+    );
+  }
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>📦 Named Routes (via Route Table)</h2>
+        <p>Define all your routes in one place for cleaner navigation:</p>
+        <pre class="code-block">
+// main.dart
+void main() {
+  runApp(MaterialApp(
+    initialRoute: '/',
+    routes: {
+      '/': (context) => HomePage(),
+      '/about': (context) => AboutPage(),
+    },
+  ));
+}
+
+// Navigate by name
+Navigator.pushNamed(context, '/about');
+      </pre>
+    </section>
+
+    <section>
+        <h2>📬 Passing Data Between Pages</h2>
+        <p>You can send arguments using the constructor or route arguments:</p>
+        <pre class="code-block">
+// Using constructor
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => DetailsPage(data: 'Hello')),
+);
+
+// In DetailsPage
+class DetailsPage extends StatelessWidget {
+  final String data;
+  DetailsPage({required this.data});
+}
+      </pre>
+
+        <pre class="code-block">
+// Using ModalRoute (with named routes)
+Navigator.pushNamed(context, '/details', arguments: 'some data');
+
+// In receiving widget:
+final data = ModalRoute.of(context)!.settings.arguments as String;
+      </pre>
+    </section>
+
+    <section>
+        <h2>📚 Advanced: `Navigator 2.0` / Declarative Navigation</h2>
+        <p>
+            Flutter also supports <strong>Navigator 2.0</strong> for complex apps, such as web apps with deep linking or custom page stacks.
+            It uses `Router`, `RouteInformationParser`, and `RouterDelegate`.
+        </p>
+        <p>This is useful for:</p>
+        <ul>
+            <li>Web apps with browser back/forward buttons</li>
+            <li>Tabbed or nested navigation stacks</li>
+            <li>Authentication flows (login ↔ main app)</li>
+        </ul>
+        <p>⚠️ More complex, but powerful. Consider `go_router` for easier implementation.</p>
+    </section>
+
+    <section>
+        <h2>🚀 Recommended: `go_router` Package</h2>
+        <p>
+            <a href="https://pub.dev/packages/go_router" target="_blank">go_router</a> simplifies routing, supports deep linking, redirection, authentication guards, etc.
+        </p>
+        <pre class="code-block">
+// pubspec.yaml
+dependencies:
+  go_router: ^x.y.z
+
+// Define routes
+final router = GoRouter(
+  routes: [
+    GoRoute(path: '/', builder: (context, state) => HomePage()),
+    GoRoute(path: '/profile', builder: (context, state) => ProfilePage()),
+  ],
+);
+
+// In MaterialApp
+MaterialApp.router(
+  routerConfig: router,
+);
+      </pre>
+    </section>
+
+    <section>
+        <h2>📊 Comparison Table</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Approach</th>
+                <th>Use Case</th>
+                <th>Pros</th>
+                <th>Cons</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Navigator.push</td>
+                <td>Simple apps</td>
+                <td>Easy to use</td>
+                <td>Harder to manage stack</td>
+            </tr>
+            <tr>
+                <td>Named Routes</td>
+                <td>Medium apps</td>
+                <td>Central config</td>
+                <td>Less flexible than custom classes</td>
+            </tr>
+            <tr>
+                <td>Navigator 2.0</td>
+                <td>Complex/web apps</td>
+                <td>Custom control</td>
+                <td>Boilerplate heavy</td>
+            </tr>
+            <tr>
+                <td>go_router</td>
+                <td>All apps</td>
+                <td>Declarative, structured</td>
+                <td>Extra dependency</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+</body>
+</html>

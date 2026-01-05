@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Animations Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>🎞️ Flutter Animation Guide</h1>
+
+    <section>
+        <h2>🔹 1. Implicit Animations</h2>
+        <p><strong>What are they?</strong> Implicit animations are built-in widgets that animate property changes automatically without needing an animation controller.</p>
+        <p><strong>Use when:</strong> You want to animate basic property changes like size, position, opacity, or color.</p>
+
+        <h3>Example: AnimatedContainer</h3>
+        <pre class="code-block">
+bool isExpanded = false;
+
+AnimatedContainer(
+  duration: Duration(milliseconds: 500),
+  width: isExpanded ? 300 : 150,
+  height: 100,
+  color: isExpanded ? Colors.blue : Colors.red,
+  curve: Curves.easeInOut,
+  child: FlutterLogo(size: 75),
+);
+
+// Toggle with:
+setState(() {
+  isExpanded = !isExpanded;
+});
+      </pre>
+
+        <p><strong>Common implicit widgets:</strong></p>
+        <ul>
+            <li>AnimatedContainer</li>
+            <li>AnimatedOpacity</li>
+            <li>AnimatedAlign</li>
+            <li>AnimatedPadding</li>
+            <li>AnimatedCrossFade</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🔹 2. Explicit Animations (Controller-Based)</h2>
+        <p><strong>What are they?</strong> These give you full control using <code>AnimationController</code>, <code>Tween</code>, and listeners. Best for complex timelines, curves, and manual control.</p>
+        <p><strong>Use when:</strong> You need to animate in/out, loop, or react to animation progress.</p>
+
+        <h3>Example: Slide in a Green Box</h3>
+        <pre class="code-block">
+class MySlideBox extends StatefulWidget {
+  @override
+  _MySlideBoxState createState() => _MySlideBoxState();
+}
+
+class _MySlideBoxState extends State&lt;MySlideBox&gt;
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation&lt;Offset&gt; _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: Duration(seconds: 2),
+      vsync: this,
+    );
+    _animation = Tween&lt;Offset&gt;(
+      begin: Offset(-1, 0),
+      end: Offset(0, 0),
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _controller.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SlideTransition(
+      position: _animation,
+      child: Container(width: 200, height: 100, color: Colors.green),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔹 3. Hero Animations</h2>
+        <p><strong>What is it?</strong> Hero widgets animate a shared widget between two routes (pages). Great for expanding images, cards, etc.</p>
+
+        <h3>Example:</h3>
+        <pre class="code-block">
+// Page 1
+Hero(
+  tag: 'imageHero',
+  child: Image.asset('assets/pic.jpg', width: 100),
+)
+
+// Page 2
+Hero(
+  tag: 'imageHero',
+  child: Image.asset('assets/pic.jpg', width: 300),
+)
+      </pre>
+        <p><strong>Note:</strong> Both Hero widgets must have the same <code>tag</code>.</p>
+    </section>
+
+    <section>
+        <h2>🔹 4. Animation Packages</h2>
+        <p>These libraries simplify complex animations or add new transitions:</p>
+        <ul>
+            <li><a href="https://pub.dev/packages/animations" target="_blank">animations</a> — Shared axis, fade-through, and more (from Flutter team)</li>
+            <li><a href="https://pub.dev/packages/simple_animations" target="_blank">simple_animations</a> — Timeline-based animations</li>
+            <li><a href="https://pub.dev/packages/flutter_sequence_animation" target="_blank">flutter_sequence_animation</a> — Chain animations in order</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📊 Summary Table</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Example Widgets</th>
+                <th>Use Case</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Implicit</td>
+                <td>AnimatedContainer, AnimatedOpacity</td>
+                <td>Simple property changes</td>
+            </tr>
+            <tr>
+                <td>Explicit</td>
+                <td>AnimationController, Tween</td>
+                <td>Custom, interactive animations</td>
+            </tr>
+            <tr>
+                <td>Hero</td>
+                <td>Hero</td>
+                <td>Animate between pages</td>
+            </tr>
+            <tr>
+                <td>Packages</td>
+                <td>animations, simple_animations</td>
+                <td>Advanced transitions</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>📚 Learn More</h2>
+        <ul>
+            <li><a href="https://flutter.dev/docs/development/ui/animations" target="_blank">Official Flutter Animations Docs</a></li>
+            <li><a href="https://flutter.dev/docs/cookbook/animation" target="_blank">Flutter Cookbook – Animation</a></li>
+            <li><a href="https://pub.dev/packages/animations" target="_blank">animations package</a> (by Flutter team)</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

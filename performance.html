@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Performance Tips</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>🚀 Flutter Performance Tips</h1>
+
+    <section>
+        <h2>⚡ General Best Practices</h2>
+        <ul>
+            <li>Use <code>const</code> constructors where possible</li>
+            <li>Reduce widget rebuilds using proper state management</li>
+            <li>Split large widgets into smaller components</li>
+            <li>Avoid large build trees with too many nested widgets</li>
+            <li>Minimize repaints using <code>RepaintBoundary</code></li>
+        </ul>
+
+        <pre class="code-block">
+// Good: use const
+const Text('Hello');
+
+// Avoid:
+Text('Hello');
+      </pre>
+    </section>
+
+    <section>
+        <h2>🎯 Widget & Tree Optimization</h2>
+        <ul>
+            <li>Use <code>const</code> to make widgets compile-time constant</li>
+            <li>Use <code>RepaintBoundary</code> to isolate expensive redraws</li>
+            <li>Use <code>Visibility</code> instead of <code>if()</code> when toggling UI</li>
+        </ul>
+
+        <pre class="code-block">
+// Avoid rebuilding large UI trees
+RepaintBoundary(
+  child: CustomChart(),
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔁 List & Scroll Optimization</h2>
+        <ul>
+            <li>Use <code>ListView.builder</code> instead of <code>ListView</code> with many children</li>
+            <li>Use <code>itemExtent</code> or <code>prototypeItem</code> if all rows are the same height</li>
+            <li>Use <code>CacheExtent</code> wisely to control preloading</li>
+        </ul>
+
+        <pre class="code-block">
+ListView.builder(
+  itemCount: 1000,
+  itemBuilder: (context, index) => ListTile(title: Text('Item $index')),
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>🧠 State Management & Rebuild Control</h2>
+        <ul>
+            <li>Use <code>Consumer</code> or <code>Selector</code> in Provider to avoid full rebuilds</li>
+            <li>Use <code>setState</code> only in the smallest widget possible</li>
+            <li>Use <code>ValueNotifier</code> or <code>InheritedWidget</code> if you don’t need a full-blown state library</li>
+        </ul>
+
+        <pre class="code-block">
+// Avoid:
+setState(() {
+  counter++;
+});
+
+// Prefer:
+ValueNotifier<int> counter = ValueNotifier(0);
+
+// Inside UI
+ValueListenableBuilder(
+  valueListenable: counter,
+  builder: (_, value, __) => Text('$value'),
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>📦 Asset Management</h2>
+        <ul>
+            <li>Compress images (use WebP, AVIF)</li>
+            <li>Preload assets using <code>precacheImage</code></li>
+            <li>Bundle only required fonts and assets</li>
+        </ul>
+
+        <pre class="code-block">
+@override
+void didChangeDependencies() {
+  precacheImage(AssetImage("assets/bg.png"), context);
+  super.didChangeDependencies();
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>🛠 Build & Release Optimization</h2>
+        <ul>
+            <li>Use <code>--release</code> mode for performance testing</li>
+            <li>Enable obfuscation and tree shaking for production builds</li>
+            <li>Use <code>--split-debug-info</code> to reduce release size</li>
+        </ul>
+
+        <pre class="code-block">
+flutter build apk --release \
+  --obfuscate --split-debug-info=build/symbols
+      </pre>
+    </section>
+
+    <section>
+        <h2>📊 Performance Profiling Tools</h2>
+        <ul>
+            <li>Use <strong>Flutter DevTools</strong> for frame analysis and memory leaks</li>
+            <li>Use <strong>Performance Overlay</strong> in app with <code>debugShowPerformanceOverlay</code></li>
+            <li>Use <code>Timeline</code> in DevTools to detect slow frames</li>
+        </ul>
+
+        <pre class="code-block">
+MaterialApp(
+  debugShowPerformanceOverlay: true,
+  home: MyHomePage(),
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔗 Resources</h2>
+        <ul>
+            <li><a href="https://docs.flutter.dev/perf" target="_blank">Flutter Performance Docs</a></li>
+            <li><a href="https://flutter.dev/docs/testing/code-performance" target="_blank">Flutter DevTools</a></li>
+            <li><a href="https://flutter.dev/docs/perf/rendering/ui-performance" target="_blank">UI Performance Tips</a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

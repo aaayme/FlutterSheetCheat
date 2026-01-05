@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Custom Widgets in Flutter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>🧱 Creating Custom Widgets in Flutter</h1>
+
+    <section>
+        <h2>🔰 Why Use Custom Widgets?</h2>
+        <ul>
+            <li>Encapsulate UI logic for reuse</li>
+            <li>Make your UI cleaner and more modular</li>
+            <li>Improve maintainability and readability</li>
+            <li>Enable consistent styling across your app</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🛠 Types of Custom Widgets</h2>
+        <ul>
+            <li><strong>StatelessWidget</strong> – for UI that doesn't change</li>
+            <li><strong>StatefulWidget</strong> – for dynamic UI with internal state</li>
+            <li><strong>InheritedWidget</strong> – for sharing data across widgets</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📦 Example: Custom StatelessWidget</h2>
+        <pre class="code-block">
+class MyButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+
+  const MyButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Text(label),
+    );
+  }
+}
+
+// Usage
+MyButton(label: "Click Me", onPressed: () => print("Pressed"))
+      </pre>
+        <p>This lets you reuse the same button style across pages.</p>
+    </section>
+
+    <section>
+        <h2>⚡ Example: Custom StatefulWidget</h2>
+        <pre class="code-block">
+class CounterBox extends StatefulWidget {
+  const CounterBox({super.key});
+
+  @override
+  State&lt;CounterBox&gt; createState() => _CounterBoxState();
+}
+
+class _CounterBoxState extends State&lt;CounterBox&gt; {
+  int count = 0;
+
+  void increment() {
+    setState(() {
+      count++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text("Count: \$count"),
+        ElevatedButton(onPressed: increment, child: Text("Increment"))
+      ],
+    );
+  }
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>🏗️ Extracting Widgets from Complex UIs</h2>
+        <p>You can extract widgets by selecting part of the widget tree in VS Code or Android Studio and choosing <em>Refactor → Extract Widget</em>.</p>
+        <p>This is useful when:</p>
+        <ul>
+            <li>You repeat similar widget structures</li>
+            <li>You're passing many props or logic to the child</li>
+            <li>You're splitting large build functions</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📐 Best Practices</h2>
+        <ul>
+            <li>Name widgets clearly: <code>UserCard</code>, <code>ProductTile</code>, etc.</li>
+            <li>Pass only necessary props</li>
+            <li>Use composition over inheritance (combine widgets instead of extending classes)</li>
+            <li>Use <code>const</code> when no variables are passed</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>🧠 Advanced Custom Widgets</h2>
+        <ul>
+            <li><strong>CustomPainter</strong> – draw custom shapes</li>
+            <li><strong>InheritedWidget</strong> – pass data to child widgets efficiently</li>
+            <li><strong>RenderBox</strong> – build your own layout widgets (rare)</li>
+        </ul>
+
+        <pre class="code-block">
+// A simple custom painter
+class CirclePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.blue;
+    canvas.drawCircle(size.center(Offset.zero), 50, paint);
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) => false;
+}
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔗 Resources</h2>
+        <ul>
+            <li><a href="https://docs.flutter.dev/development/ui/widgets-intro" target="_blank">Flutter: Building Custom Widgets</a></li>
+            <li><a href="https://flutter.dev/docs/cookbook/forms/validation" target="_blank">Flutter Cookbook: Custom Forms</a></li>
+            <li><a href="https://api.flutter.dev/flutter/widgets/CustomPaint-class.html" target="_blank">CustomPaint</a></li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

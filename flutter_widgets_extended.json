@@ -1,0 +1,212 @@
+{
+  "Single-Child Layout Widgets": [
+    {
+      "flutter": "Container",
+      "html": "&lt;div&gt;",
+      "description": "Generic box container",
+      "example": "Container()"
+    },
+    {
+      "flutter": "Text",
+      "html": "&lt;p&gt;/&lt;span&gt;",
+      "description": "Displays text",
+      "example": "Text(\"Hello\")"
+    },
+    {
+      "flutter": "Image",
+      "html": "&lt;img&gt;",
+      "description": "Image element",
+      "example": "Image.network(\"https://example.com/img.png\")"
+    },
+    {
+      "flutter": "SizedBox",
+      "html": "&lt;div style=&#x27;height:\u2026&#x27;&gt;",
+      "description": "Spacing box",
+      "example": "SizedBox(height: 20)"
+    },
+    {
+      "flutter": "SafeArea",
+      "html": "\u2014",
+      "description": "Avoid OS status bar",
+      "example": "SafeArea(child: Text('Safe'))"
+    },
+    {
+      "flutter": "FittedBox",
+      "html": "CSS object-fit",
+      "description": "Scales child widget",
+      "example": "FittedBox(child: Text('Scale'))"
+    }
+  ],
+  "Multi-Child Layout Widgets": [
+    {
+      "flutter": "Row",
+      "html": "&lt;div style=&#x27;display:flex&#x27;&gt;",
+      "description": "Horizontal layout",
+      "example": "Row(children: [...])"
+    },
+    {
+      "flutter": "Column",
+      "html": "&lt;div style=&#x27;flex-direction:column&#x27;&gt;",
+      "description": "Vertical layout",
+      "example": "Column(children: [...])"
+    },
+    {
+      "flutter": "Stack",
+      "html": "CSS absolute/relative",
+      "description": "Overlay children",
+      "example": "Stack(children: [...])"
+    },
+    {
+      "flutter": "ListView",
+      "html": "&lt;ul&gt;/scrollable div",
+      "description": "Scrollable list",
+      "example": "ListView(children: [...])"
+    },
+    {
+      "flutter": "Wrap",
+      "html": "flex-wrap",
+      "description": "Wrap to next line",
+      "example": "Wrap(children: [...])"
+    },
+    {
+      "flutter": "Expanded / Flexible",
+      "html": "&lt;div style=&#x27;flex:1&#x27;&gt;",
+      "description": "Takes available space",
+      "example": "Expanded(child: Text('Stretch'))"
+    },
+    {
+      "flutter": "GridView",
+      "html": "&lt;div style=&#x27;display:grid&#x27;&gt;",
+      "description": "Grid layout",
+      "example": "GridView.count(...)"
+    },
+    {
+      "flutter": "Table",
+      "html": "&lt;table&gt;",
+      "description": "Grid layout using rows and columns",
+      "example": "Table(children: [...])"
+    }
+  ],
+  "Decorative Widgets": [
+    {
+      "flutter": "Padding",
+      "html": "CSS padding",
+      "description": "Adds inner spacing",
+      "example": "Padding(padding: EdgeInsets.all(8))"
+    },
+    {
+      "flutter": "Align",
+      "html": "text-align / position",
+      "description": "Aligns child",
+      "example": "Align(alignment: Alignment.center)"
+    },
+    {
+      "flutter": "Center",
+      "html": "margin:auto",
+      "description": "Centers child",
+      "example": "Center(child: Text('Centered'))"
+    },
+    {
+      "flutter": "DecoratedBox",
+      "html": "border/background",
+      "description": "Applies decoration",
+      "example": "DecoratedBox(...)"
+    },
+    {
+      "flutter": "Card",
+      "html": "div with box-shadow",
+      "description": "Elevated surface",
+      "example": "Card(child: Text('Card'))"
+    },
+    {
+      "flutter": "FractionallySizedBox",
+      "html": "width/height %",
+      "description": "Relative sizing",
+      "example": "FractionallySizedBox(widthFactor: 0.5)"
+    },
+    {
+      "flutter": "ClipRRect",
+      "html": "CSS border-radius",
+      "description": "Rounded corners",
+      "example": "ClipRRect(borderRadius: BorderRadius.circular(8), child: ...)"
+    },
+    {
+      "flutter": "ClipOval",
+      "html": "CSS border-radius: 50%",
+      "description": "Circular clipping",
+      "example": "ClipOval(child: Image.asset('avatar.png'))"
+    }
+  ],
+  "Functional & Interaction Widgets": [
+    {
+      "flutter": "IconButton",
+      "html": "&lt;button&gt; with icon",
+      "description": "Button with icon",
+      "example": "IconButton(icon: Icon(Icons.add), onPressed: () {})"
+    },
+    {
+      "flutter": "FloatingActionButton",
+      "html": "Floating button with position: fixed",
+      "description": "FAB for primary actions",
+      "example": "FloatingActionButton(onPressed: () {}, child: Icon(Icons.add))"
+    }
+  ],
+  "Async, Animation & Special Widgets": [
+    {
+      "flutter": "AnimatedBuilder",
+      "html": "CSS transition with controller",
+      "description": "Custom animated widget builder",
+      "example": "AnimatedBuilder(animation: controller, builder: (context, child) => ...)"
+    },
+    {
+      "flutter": "AnimatedList",
+      "html": "JS dynamic list with transitions",
+      "description": "Animated item list",
+      "example": "AnimatedList(itemBuilder: ...)"
+    },
+    {
+      "flutter": "AnimatedSwitcher",
+      "html": "Switch views with animation",
+      "description": "Switch between widgets with animation",
+      "example": "AnimatedSwitcher(duration: Duration(seconds: 1), child: widget)"
+    }
+  ],
+  "Popular Widgets": [
+    {
+      "flutter": "Container",
+      "html": "&lt;div&gt;",
+      "description": "Versatile layout box",
+      "example": "Container()"
+    },
+    {
+      "flutter": "TextField",
+      "html": "&lt;input type=&#x27;text&#x27;&gt;",
+      "description": "User input field",
+      "example": "TextField(decoration: InputDecoration(labelText: \"Name\"))"
+    },
+    {
+      "flutter": "ElevatedButton",
+      "html": "&lt;button&gt;",
+      "description": "Clickable button",
+      "example": "ElevatedButton(onPressed: () {}, child: Text(\"Click\"))"
+    },
+    {
+      "flutter": "Column",
+      "html": "&lt;div style=&#x27;flex-direction:column&#x27;&gt;",
+      "description": "Vertical layout",
+      "example": "Column(children: [...])"
+    },
+    {
+      "flutter": "Row",
+      "html": "&lt;div style=&#x27;display:flex&#x27;&gt;",
+      "description": "Horizontal layout",
+      "example": "Row(children: [...])"
+    },
+    {
+      "flutter": "Image",
+      "html": "&lt;img&gt;",
+      "description": "Display image",
+      "example": "Image.network(\"https://example.com/pic.png\")"
+    }
+  ]
+}

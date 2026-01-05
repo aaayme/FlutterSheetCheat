@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Layout Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>🧱 Flutter Layout Guide</h1>
+
+    <section>
+        <h2>🔹 Layout Basics</h2>
+        <p>Flutter layout is based on a widget tree. Every element in your UI is a widget: text, images, rows, columns, padding, etc.</p>
+        <p>Layouts are built by nesting widgets — this creates a tree structure.</p>
+
+        <h3>Example Layout Tree</h3>
+        <pre class="code-block">
+Scaffold
+ └─ Column
+    ├─ Padding
+    │   └─ Text("Title")
+    ├─ SizedBox(height: 20)
+    └─ Row
+        ├─ Icon(Icons.star)
+        └─ Text("Rating: 5")
+      </pre>
+    </section>
+
+    <section>
+        <h2>📦 Single-Child Layout Widgets</h2>
+        <p>Widgets that accept only <strong>one child</strong>. They are useful for positioning, alignment, and sizing.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Widget</th>
+                <th>Purpose</th>
+                <th>Key Properties</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>Container</code></td>
+                <td>Box with padding, margin, decoration</td>
+                <td>color, padding, margin, width, height, alignment</td>
+            </tr>
+            <tr>
+                <td><code>Padding</code></td>
+                <td>Adds inner spacing around a widget</td>
+                <td>padding: EdgeInsets.all(8)</td>
+            </tr>
+            <tr>
+                <td><code>Align</code></td>
+                <td>Aligns child within itself</td>
+                <td>alignment: Alignment.topRight</td>
+            </tr>
+            <tr>
+                <td><code>Center</code></td>
+                <td>Centers the child</td>
+                <td>child, widthFactor, heightFactor</td>
+            </tr>
+            <tr>
+                <td><code>SizedBox</code></td>
+                <td>Creates empty space or sets fixed size</td>
+                <td>width, height</td>
+            </tr>
+            <tr>
+                <td><code>ConstrainedBox</code></td>
+                <td>Constrains size of its child</td>
+                <td>constraints: BoxConstraints(...)</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>Example</h3>
+        <pre class="code-block">
+Container(
+  padding: EdgeInsets.all(16),
+  width: 300,
+  height: 150,
+  color: Colors.blue,
+  child: Text("Hello Container"),
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>📚 Multi-Child Layout Widgets</h2>
+        <p>Widgets that arrange <strong>multiple children</strong> horizontally, vertically, in stacks or grids.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Widget</th>
+                <th>Purpose</th>
+                <th>Key Properties</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>Row</code></td>
+                <td>Places children side by side</td>
+                <td>mainAxisAlignment, crossAxisAlignment</td>
+            </tr>
+            <tr>
+                <td><code>Column</code></td>
+                <td>Stacks children vertically</td>
+                <td>mainAxisAlignment, crossAxisAlignment</td>
+            </tr>
+            <tr>
+                <td><code>Stack</code></td>
+                <td>Overlays widgets on top of each other</td>
+                <td>alignment, Positioned(...)</td>
+            </tr>
+            <tr>
+                <td><code>Wrap</code></td>
+                <td>Wraps widgets onto new lines when space runs out</td>
+                <td>direction, spacing, runSpacing</td>
+            </tr>
+            <tr>
+                <td><code>Expanded</code></td>
+                <td>Fills available space inside Row/Column</td>
+                <td>flex, child</td>
+            </tr>
+            <tr>
+                <td><code>GridView</code></td>
+                <td>Displays children in a grid</td>
+                <td>crossAxisCount, spacing, children</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>Row with Expanded Example</h3>
+        <pre class="code-block">
+Row(
+  children: [
+    Expanded(child: Container(color: Colors.red, height: 100)),
+    Expanded(child: Container(color: Colors.green, height: 100)),
+    Expanded(child: Container(color: Colors.blue, height: 100)),
+  ],
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>📐 Stack and Positioned</h2>
+        <p><code>Stack</code> overlays widgets. Use <code>Positioned</code> for absolute placement inside the stack.</p>
+
+        <pre class="code-block">
+Stack(
+  children: [
+    Container(width: 200, height: 200, color: Colors.grey),
+    Positioned(
+      top: 20,
+      left: 20,
+      child: Icon(Icons.star, size: 40, color: Colors.yellow),
+    ),
+  ],
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>📱 Responsive Layout</h2>
+        <p>To adapt layout for different screen sizes:</p>
+        <ul>
+            <li><code>MediaQuery.of(context).size</code> — get screen size</li>
+            <li><code>LayoutBuilder</code> — build based on constraints</li>
+            <li><code>Flexible</code> and <code>Expanded</code> — stretch widgets</li>
+            <li><strong>Packages</strong>: <code>flutter_screenutil</code>, <code>responsive_builder</code></li>
+        </ul>
+
+        <h3>LayoutBuilder Example</h3>
+        <pre class="code-block">
+LayoutBuilder(
+  builder: (context, constraints) {
+    if (constraints.maxWidth &gt; 600) {
+      return Row(...); // Tablet/Desktop layout
+    } else {
+      return Column(...); // Mobile layout
+    }
+  },
+)
+      </pre>
+    </section>
+
+    <section>
+        <h2>🛠️ Tips & Best Practices</h2>
+        <ul>
+            <li>Use as few `Expanded` or `Flexible` as needed</li>
+            <li>Minimize deeply nested layout trees</li>
+            <li>Use `const` constructors when possible for performance</li>
+            <li>Use <code>flutter_layout_grid</code> for more CSS-like grids</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>📚 Learn More</h2>
+        <ul>
+            <li><a href="https://flutter.dev/docs/development/ui/layout" target="_blank">Official Layout Docs</a></li>
+            <li><a href="https://docs.flutter.dev/cookbook/design" target="_blank">Flutter Design Cookbook</a></li>
+            <li><a href="https://medium.com/flutter-community/flutter-layout-cheat-sheet-5363348d037e" target="_blank">Flutter Layout Cheat Sheet</a></li>
+        </ul>
+    </section>
+
+</main>
+</body>
+</html>

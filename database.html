@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flutter Databases & Local Storage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="header.js" defer></script>
+<main class="content">
+    <h1>🗄️ Flutter Databases & Data Persistence</h1>
+
+    <section id="local">
+        <h2>🧩 Local Embedded Databases</h2>
+        <p>Flutter supports several **embedded** storage options suitable for offline-first use, caching, and quick access without remote calls.</p>
+
+        <article>
+            <h3>SQLite via `sqflite`</h3>
+            <p>Traditional SQL relational database. Ideal for structured data with relations.</p>
+            <pre class="code-block">
+final db = await openDatabase('app.db');
+await db.execute('CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT)');
+await db.insert('items', {'name': 'Item A'});
+final result = await db.query('items');
+        </pre>
+            <ul>
+                <li>Pros: full SQL support, ACID transactions, widely used.</li>
+                <li>Cons: manual schema management, verbose code compared to ORMs.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>Drift (formerly Moor)</h3>
+            <p>A reactive SQLite wrapper with type-safe queries and compile-time SQL validation.</p>
+            <pre class="code-block">
+@DriftDatabase(tables: [Items])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase() : super(_openConnection());
+  @override int get schemaVersion => 1;
+
+  Future<List></List><Item>> get allItems => select(items).get();
+  Future insertItem(ItemCompanion item) => into(items).insert(item);
+}
+        </pre>
+            <ul>
+                <li>Pros: Reactive, migrations, compile-time safe queries.</li>
+                <li>Cons: Learning curve, heavier than plain SQL.</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>Floor</h3>
+            <p>Lightweight ORM on top of `sqflite`, inspired by Android Room.</p>
+            <pre class="code-block">
+@Entity(tableName: 'items')
+class Item {
+  @PrimaryKey(autoGenerate: true)
+  final int? id;
+  final String name;
+
+  Item({this.id, required this.name});
+}
+@dao
+abstract class ItemDao {
+  @insert
+  Future<void> insertItem(Item item);
+
+  @Query('SELECT * FROM items')
+  Future<List<Item>> getAll();
+}
+        </pre>
+            <ul>
+                <li>Pros: Less boilerplate, annotation-driven.</li>
+                <li>Cons: Less flexible than Drift for advanced queries. :contentReference[oaicite:1]{index=1}</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>Hive</h3>
+            <p>Pure Dart key-value NoSQL store. Extremely fast and made for Dart objects.</p>
+            <pre class="code-block">
+final box = await Hive.openBox('settings');
+box.put('theme', 'dark');
+final theme = box.get('theme');
+        </pre>
+            <ul>
+                <li>Pros: No native dependencies, lightning speed, ACID transactions.</li>
+                <li>Cons: Limited querying capabilities for complex models. :contentReference[oaicite:2]{index=2}</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>ObjectBox</h3>
+            <p>High-performance NoSQL object database with built-in sync support.</p>
+            <pre class="code-block">
+@Entity()
+class Task {
+  int id;
+  String name;
+  bool done;
+}
+final store = await openStore();
+final box = store.box<Task>();
+box.put(Task(name: 'Buy milk', done: false));
+final tasks = box.getAll();
+        </pre>
+            <ul>
+                <li>Pros: ACID, fast CRUD, ideal for complex object graphs.</li>
+                <li>Cons: Slightly heavier, less documentation. :contentReference[oaicite:3]{index=3}</li>
+            </ul>
+        </article>
+
+        <article>
+            <h3>Isar</h3>
+            <p>
+                <strong>Isar</strong> (pronounced “ee-zar”) is a modern, high-performance local NoSQL database for Flutter and Dart. It’s fully written in Dart (with native bindings under the hood) and designed for maximum speed, developer productivity, and reactive programming.
+            </p>
+
+            <h4>🚀 Key Features:</h4>
+            <ul>
+                <li>✅ Native speed with automatic indexes and lazy loading</li>
+                <li>✅ Full support for <strong>queries</strong>, <strong>filters</strong>, <strong>sorting</strong>, and <strong>relationships</strong> (links)</li>
+                <li>✅ Built-in <strong>data watching</strong> (reactive updates)</li>
+                <li>✅ Secure with optional AES-256 encryption</li>
+                <li>✅ Works on <strong>Flutter Mobile, Desktop, and Web</strong> (in beta)</li>
+            </ul>
+
+            <h4>🛠 Example Usage:</h4>
+            <pre class="code-block">
+// 1. Define your schema model
+@collection
+class Task {
+  Id id = Isar.autoIncrement;
+  String name;
+  bool isDone;
+  Task({required this.name, this.isDone = false});
+}
+
+// 2. Open Isar instance
+final isar = await Isar.open([TaskSchema]);
+
+// 3. Insert a new task
+await isar.writeTxn(() => isar.tasks.put(Task(name: 'Do homework')));
+
+// 4. Query all tasks
+final tasks = await isar.tasks.where().findAll();
+
+// 5. Watch changes reactively
+isar.tasks.where().watch(fireImmediately: true).listen((tasks) {
+  print("Updated tasks: $tasks");
+});
+  </pre>
+
+            <h4>🧠 When to Use Isar:</h4>
+            <ul>
+                <li>Apps with complex or nested data models</li>
+                <li>When you need offline-first + high-performance local DB</li>
+                <li>Real-time UI sync with background data changes</li>
+                <li>When Hive is too simple or querying becomes limiting</li>
+            </ul>
+
+            <h4>⚖️ Pros & Cons</h4>
+            <ul>
+                <li><strong>Pros:</strong> Extremely fast, fully reactive, strong query features, good tooling (inspector, DevTools), supports large datasets</li>
+                <li><strong>Cons:</strong> Requires build_runner for schema generation, still maturing for the web</li>
+            </ul>
+
+            <p>
+                📚 <strong>Docs:</strong>
+                <a href="https://isar.dev" target="_blank">https://isar.dev</a><br>
+                🛠 <strong>Pub:</strong>
+                <a href="https://pub.dev/packages/isar" target="_blank">Isar on pub.dev</a>
+            </p>
+        </article>
+
+        <article>
+            <h3>Sembast</h3>
+            <p>Document‑based NoSQL local store pure Dart, optionally works with SQL.</p>
+            <pre class="code-block">
+final db = await databaseFactoryIo.openDatabase('app.db');
+final store = intMapStoreFactory.store('items');
+await store.add(db, {'name': 'Value A'});
+final snapshots = await store.find(db);
+        </pre>
+            <ul>
+                <li>Pros: Simple, file-based, works on web too.</li>
+                <li>Cons: Slower, no support for transactions or ACID. :contentReference[oaicite:5]{index=5}</li>
+            </ul>
+        </article>
+    </section>
+
+    <section id="mongo">
+        <h2>🌐 MongoDB / Remote Database Integration</h2>
+        <p>Flutter can integrate with remote MongoDB via Dart server APIs or community driver, but direct DB access is discouraged.</p>
+        <h3>Using `mongo_dart` (community-supported)</h3>
+        <pre class="code-block">
+import 'package:mongo_dart/mongo_dart.dart';
+
+final Db db = Db('mongodb://host:port/dbName');
+await db.open();
+final coll = db.collection('users');
+await coll.insert({'email': 'test@example.com'});
+final users = await coll.find().toList();
+      </pre>
+        <p>
+            ⚠️ Flutter mobile apps should **not connect directly** to MongoDB servers—exposing connection strings is risky. Instead, use a backend REST API that the app calls securely. :contentReference[oaicite:6]{index=6}
+        </p>
+        <p>
+            🚀 Alternatively, use **MongoDB Atlas Data API** via HTTP endpoints. This allows secure REST calls directly from Flutter. :contentReference[oaicite:7]{index=7}
+        </p>
+    </section>
+
+    <section id="comparison">
+        <h2>📊 Comparison Table</h2>
+        <table>
+            <thead>
+            <tr><th>Database</th><th>Type</th><th>Query Model</th><th>Platform Support</th><th>Best Use Case</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>sqflite</td><td>SQLite</td><td>SQL queries</td><td>Mobile/Desktop</td><td>Structured relational data</td></tr>
+            <tr><td>Drift</td><td>ORM on SQLite</td><td>Dart/SQL</td><td>Mobile/Desktop</td><td>Reactive typed SQL</td></tr>
+            <tr><td>Floor</td><td>SQLite ORM</td><td>Annotation/SQL</td><td>Mobile/Desktop</td><td>Simple entities</td></tr>
+            <tr><td>Hive</td><td>NoSQL</td><td>Key‑value/Object</td><td>All</td><td>Fast, lightweight storage</td></tr>
+            <tr><td>ObjectBox</td><td>NoSQL</td><td>Object queries</td><td>All</td><td>High-performance CRUD</td></tr>
+            <tr><td>Isar</td><td>NoSQL</td><td>Object queries</td><td>All</td><td>Reactive, fast data</td></tr>
+            <tr><td>Sembast</td><td>NoSQL Document</td><td>Key‑value</td><td>All/Web</td><td>Simple files, portability</td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

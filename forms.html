@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Forms Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>📝 Flutter Forms Guide</h1>
+
+    <section>
+        <h2>🔹 Basic Text Input</h2>
+        <p>Use <code>TextField</code> for single inputs or <code>TextFormField</code> when working inside a <code>Form</code>.</p>
+
+        <h3>TextField:</h3>
+        <pre class="code-block">
+TextField(
+  decoration: InputDecoration(
+    labelText: 'Enter your name',
+    border: OutlineInputBorder(),
+  ),
+);
+      </pre>
+
+        <h3>TextFormField with Validator:</h3>
+        <pre class="code-block">
+TextFormField(
+  decoration: InputDecoration(labelText: 'Email'),
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter an email';
+    }
+    return null;
+  },
+);
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔹 Full Form Example with Validation</h2>
+        <p>Use <code>Form</code> and <code>GlobalKey</code> to manage and validate multiple fields.</p>
+
+        <pre class="code-block">
+final _formKey = GlobalKey&lt;FormState&gt;();
+
+Form(
+  key: _formKey,
+  child: Column(
+    children: &lt;Widget&gt;[
+      TextFormField(
+        decoration: InputDecoration(labelText: 'Username'),
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Username required';
+          }
+          return null;
+        },
+      ),
+      TextFormField(
+        decoration: InputDecoration(labelText: 'Password'),
+        obscureText: true,
+        validator: (value) {
+          if (value == null || value.length &lt; 6) {
+            return 'Min. 6 characters';
+          }
+          return null;
+        },
+      ),
+      ElevatedButton(
+        onPressed: () {
+          if (_formKey.currentState!.validate()) {
+            print('Form is valid!');
+          }
+        },
+        child: Text('Submit'),
+      ),
+    ],
+  ),
+);
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔹 Checkbox, Radio, and Switch</h2>
+        <p>These are form elements with binary or multiple choices.</p>
+
+        <h3>Checkbox</h3>
+        <pre class="code-block">
+bool isChecked = false;
+
+Checkbox(
+  value: isChecked,
+  onChanged: (value) {
+    setState(() {
+      isChecked = value!;
+    });
+  },
+);
+      </pre>
+
+        <h3>Radio Buttons</h3>
+        <pre class="code-block">
+int selected = 1;
+
+Radio&lt;int&gt;(
+  value: 1,
+  groupValue: selected,
+  onChanged: (value) {
+    setState(() {
+      selected = value!;
+    });
+  },
+);
+      </pre>
+
+        <h3>Switch</h3>
+        <pre class="code-block">
+bool isOn = false;
+
+Switch(
+  value: isOn,
+  onChanged: (value) {
+    setState(() {
+      isOn = value;
+    });
+  },
+);
+      </pre>
+    </section>
+
+    <section>
+        <h2>🔹 DropdownButton</h2>
+        <pre class="code-block">
+String selected = 'One';
+
+DropdownButton&lt;String&gt;(
+  value: selected,
+  items: &lt;String&gt;['One', 'Two', 'Three'].map((String value) {
+    return DropdownMenuItem&lt;String&gt;(
+      value: value,
+      child: Text(value),
+    );
+  }).toList(),
+  onChanged: (newVal) {
+    setState(() {
+      selected = newVal!;
+    });
+  },
+);
+      </pre>
+    </section>
+
+    <section>
+        <h2>📚 Further Learning</h2>
+        <ul>
+            <li><a href="https://docs.flutter.dev/cookbook/forms/validation" target="_blank">Form validation – Flutter Docs</a></li>
+            <li><a href="https://docs.flutter.dev/ui/forms" target="_blank">Handling user input</a></li>
+            <li><a href="https://pub.dev/packages/reactive_forms" target="_blank">reactive_forms package</a> — Angular-style forms</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

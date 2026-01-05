@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flutter State Management (Detailed)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="header.js" defer></script>
+<main class="content">
+    <h1>📋 Flutter State Management (In Depth)</h1>
+
+    <section id="overview">
+        <h2>Overview</h2>
+        <p>
+            Flutter state represents the data driving UI. State management determines how that data is shared,
+            updated, and maintained across widgets. Effective management keeps your app performant, clean, and testable. :contentReference[oaicite:1]{index=1}
+        </p>
+        <h3>Built-in Options</h3>
+        <h4>✅ StatefulWidget & setState()</h4>
+        <pre class="code-block">
+class Counter extends StatefulWidget {
+  @override State&lt;Counter&gt; createState() => _CounterState();
+}
+class _CounterState extends State&lt;Counter&gt; {
+  int count = 0;
+  @override Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text('Count: $count'),
+        ElevatedButton(
+          onPressed: () => setState(() => count++),
+          child: Text('Increment'),
+        ),
+      ],
+    );
+  }
+}
+      </pre>
+        <p>
+            Simple but limited. Best for widget-local state. Doesn’t scale well across widgets. :contentReference[oaicite:2]{index=2}
+        </p>
+
+        <h4>🔗 InheritedWidget / InheritedModel</h4>
+        <p>
+            Enables sharing state across entire subtree without passing via constructors. Forms the foundation of advanced tools
+            like Provider and ValueNotifier. :contentReference[oaicite:3]{index=3}
+        </p>
+    </section>
+
+    <section id="provider">
+        <h2>1. Provider</h2>
+        <p>
+            Recommended by Flutter team, Provider simplifies state sharing via ChangeNotifier and types.
+            Widgets only rebuild when data they observe changes. :contentReference[oaicite:4]{index=4}
+        </p>
+        <h4>Example: Simple Counter</h4>
+        <pre class="code-block">
+class CounterModel with ChangeNotifier {
+  int _count = 0;
+  int get count =&gt; _count;
+  void increment() {
+    _count++;
+    notifyListeners();
+  }
+}
+...
+ChangeNotifierProvider(
+  create: (_) =&gt; CounterModel(),
+  child: Consumer<CounterModel>(
+    builder: (_, counter, __) =&gt; Text('Count: ${counter.count}'),
+  ),
+);
+      </pre>
+        <h4>Provider Tips</h4>
+        <ul>
+            <li><code>context.watch&lt;T&gt;()</code> – rebuilds when T changes</li>
+            <li><code>context.read&lt;T&gt;()</code> – reads once without rebuild</li>
+            <li><code>context.select&lt;T, R&gt;(...)</code> – listens to a specific property</li>
+            <li>Use <code>ProxyProvider</code> to depend on multiple providers. :contentReference[oaicite:5]{index=5}</li>
+        </ul>
+    </section>
+
+    <section id="riverpod">
+        <h2>2. Riverpod (v2+)</h2>
+        <p>Created by Provider's author to overcome context limits: no BuildContext needed. Supports scopes, auto-dispose, and better testability. :contentReference[oaicite:6]{index=6}</p>
+        <h4>Example: counter with StateNotifierProvider</h4>
+        <pre class="code-block">
+final counterProvider = StateNotifierProvider&lt;CounterNotifier, int&gt;((ref) =&gt;
+  CounterNotifier());
+
+class CounterNotifier extends StateNotifier&lt;int&gt; {
+  CounterNotifier(): super(0);
+  void increment() => state++;
+}
+...
+ConsumerWidget(
+  builder: (context, ref, _) {
+    final count = ref.watch(counterProvider);
+    return Text('Count: $count');
+  },
+);
+      </pre>
+        <h4>Riverpod Strengths</h4>
+        <ul>
+            <li>Access providers globally via <code>ref.read/watch</code>.</li>
+            <li>Automatic lifecycle and disposal.</li>
+            <li>Supports <code>FutureProvider</code> & <code>StreamProvider</code> natively.</li>
+            <li>Great test support (no Widget tree needed). :contentReference[oaicite:7]{index=7}</li>
+        </ul>
+        <p>
+            According to developers in r/FlutterDev, Riverpod “scales more comfortably” in large apps and offers composability beyond BLoC. :contentReference[oaicite:8]{index=8}
+        </p>
+    </section>
+
+    <section id="bloc">
+        <h2>3. BLoC / Cubit</h2>
+        <p>
+            A reactive pattern defining events and states via streams. Business logic is separate from UI. Ideal for complex, enterprise-scale apps. :contentReference[oaicite:9]{index=9}
+        </p>
+        <h4>Example: Counter using Cubit</h4>
+        <pre class="code-block">
+class CounterCubit extends Cubit&lt;int&gt; {
+  CounterCubit(): super(0);
+  void increment() => emit(state + 1);
+}
+...
+BlocProvider(
+  create: (_) =&gt; CounterCubit(),
+  child: BlocBuilder&lt;CounterCubit, int&gt;(
+    builder: (_, count) =&gt; Text('Count: $count'),
+  ),
+);
+      </pre>
+        <p>
+            Bloc uses events and states for strict separation but requires more boilerplate vs Riverpod or GetX. :contentReference[oaicite:10]{index=10}
+        </p>
+    </section>
+
+    <section id="getx">
+        <h2>4. GetX</h2>
+        <p>
+            An all-in-one package combining state management, routing, and DI. Uses reactive (<code>Rx</code>) variables and controllers. :contentReference[oaicite:11]{index=11}
+        </p>
+        <h4>Example: Reactive Controller</h4>
+        <pre class="code-block">
+class CounterController extends GetxController {
+  var count = 0.obs;
+  void increment() => count.value++;
+}
+...
+final controller = Get.put(CounterController());
+Obx(() => Text('Count: ${controller.count}'));
+      </pre>
+        <ul>
+            <li>Minimal boilerplate, fast to get started.</li>
+            <li>Includes DI and routing along with state. :contentReference[oaicite:12]{index=12}</li>
+            <li>Reactive programming model may be unfamiliar to some.</li>
+        </ul>
+    </section>
+
+    <section id="comparison">
+        <h2>📊 Comparison Summary</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Method</th><th>Pros</th><th>Cons</th><th>Best For</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Provider</td>
+                <td>Simple, official, well-understood</td>
+                <td>Context required, less test-friendly</td>
+                <td>Small‑medium apps</td>
+            </tr>
+            <tr>
+                <td>Riverpod</td>
+                <td>No context, testable, auto‑dispose</td>
+                <td>Steeper learning</td>
+                <td>All‑scale apps</td>
+            </tr>
+            <tr>
+                <td>BLoC / Cubit</td>
+                <td>Clear architecture, good for large apps</td>
+                <td>Verbose, more boilerplate</td>
+                <td>Highly structured apps</td>
+            </tr>
+            <tr>
+                <td>GetX</td>
+                <td>Lightweight, reactive, integrated tools</td>
+                <td>Risk of tight coupling, less formal architecture</td>
+                <td>Rapid development, small‑medium apps</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="best-practices">
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Split logic and UI—use services or controllers outside widgets.</li>
+            <li>Use immutable state when possible.</li>
+            <li>Optimize rebuilds via selectors/Consumers/Obx.</li>
+            <li>Write tests targeting state logic when using Riverpod or BLoC. :contentReference[oaicite:13]{index=13}</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

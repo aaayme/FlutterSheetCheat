@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flutter API Integration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="header.js" defer></script>
+<main class="content">
+    <h2 id="api">📡 Flutter API Integration</h2>
+
+    <section id="rest-methods">
+        <h3>API Request Types</h3>
+        <ul>
+            <li>GET – read data</li>
+            <li>POST – create data</li>
+            <li>PUT/PATCH – update data</li>
+            <li>DELETE – remove data</li>
+        </ul>
+    </section>
+
+    <section id="clients">
+        <h3>HTTP Client Libraries</h3>
+        <article>
+            <h4>1. `http` (Official)</h4>
+            <p>Simple and lightweight for basic API calls.</p>
+            <pre class="code-block">import 'package:http/http.dart' as http;
+Future fetchData() async {
+  final res = await http.get(Uri.parse('https://...'));
+  if (res.statusCode == 200) return res;
+  throw Exception('Failed load');
+}</pre>
+        </article>
+
+        <article>
+            <h4>2. `Dio` (Feature‑rich, Axios‑style)</h4>
+            <p>Supports interceptors, retries, file upload, and more.</p>
+            <pre class="code-block">import 'package:dio/dio.dart';
+final dio = Dio();
+final response = await dio.get('https://api.example.com/data');
+print(response.data);</pre>
+        </article>
+
+        <article>
+            <h4>3. `Uno`</h4>
+            <p>Axios‑like API in Dart, designed for multiplatform.</p>
+            <pre class="code-block">import 'package:uno/uno.dart';
+final uno = Uno();
+uno.get('/users?id=1').then((r) => print(r.data));</pre>
+        </article>
+
+        <article>
+            <h4>4. `EnhancedHttp`</h4>
+            <p>Wrapper around `http` with baseURL, interceptors, and JSON support.</p>
+            <pre class="code-block">import 'package:enhanced_http/enhanced_http.dart';
+final api = EnhancedHttp(baseURL: 'https://dog.ceo/api');
+final resp = await api.get('/breeds/image/random');
+print(resp);</pre>
+        </article>
+    </section>
+
+    <section id="best-practices">
+        <h3>Best Practices</h3>
+        <ul>
+            <li>Handle JSON parsing carefully (using `dart:convert`)</li>
+            <li>Use `async/await` for clarity and error control</li>
+            <li>Separate networking from UI logic via service classes</li>
+            <li>Use state management (e.g. Provider, Bloc, Riverpod) to handle loading and error states</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

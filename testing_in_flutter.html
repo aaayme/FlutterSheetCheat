@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Flutter Testing Guide</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="header.js" defer></script>
+</head>
+<body>
+<main>
+
+    <h1>🧪 Testing in Flutter – Unit, Widget & Integration</h1>
+
+    <section>
+        <h2>📌 Why Test in Flutter?</h2>
+        <p>
+            Testing ensures that your Flutter application behaves correctly, scales safely,
+            and remains stable as you add features.
+        </p>
+
+        <ul>
+            <li><strong>Unit Tests</strong>: Verify business logic (functions, services, Cubits)</li>
+            <li><strong>Widget Tests</strong>: Verify UI rendering and interaction</li>
+            <li><strong>Integration Tests</strong>: Verify full user flows across the app</li>
+        </ul>
+
+        <p>
+            Flutter provides powerful built-in testing tools that integrate directly with CI/CD pipelines.
+        </p>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🧩 Unit Tests (Logic Only)</h2>
+        <p>
+            Unit tests are the fastest and most important tests. They verify isolated logic without UI, network,
+            or platform dependencies.
+        </p>
+
+        <h3>✅ What to test</h3>
+        <ul>
+            <li>Pure functions</li>
+            <li>Business rules</li>
+            <li>Validation logic</li>
+            <li>Cubit / Bloc logic</li>
+            <li>Crypto, hashing, calculations</li>
+        </ul>
+
+        <pre class="code-block">
+// lib/utils/math_utils.dart
+int add(int a, int b) => a + b;
+
+// test/unit/math_utils_test.dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:my_app/utils/math_utils.dart';
+
+void main() {
+  test('adds two numbers', () {
+    expect(add(2, 3), 5);
+  });
+}
+    </pre>
+
+        <p><strong>Run:</strong> <code>flutter test</code></p>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🧠 Unit Testing Business Logic (Cubit Example)</h2>
+        <p>
+            In real apps, logic usually lives inside Cubits or services.
+        </p>
+
+        <pre class="code-block">
+// lib/auth/auth_cubit.dart
+class AuthCubit {
+  bool login(String email, String password) {
+    return email == 'test@test.com' && password == '1234';
+  }
+}
+
+// test/unit/auth_cubit_test.dart
+void main() {
+  test('valid login returns true', () {
+    final cubit = AuthCubit();
+    expect(cubit.login('test@test.com', '1234'), true);
+  });
+
+  test('invalid login returns false', () {
+    final cubit = AuthCubit();
+    expect(cubit.login('x@y.com', 'wrong'), false);
+  });
+}
+    </pre>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🧱 Widget Tests (UI + Interaction)</h2>
+        <p>
+            Widget tests verify how widgets render and react to user input. They run in a
+            simulated Flutter environment.
+        </p>
+
+        <h3>✅ What to test</h3>
+        <ul>
+            <li>Button clicks</li>
+            <li>Text appearing/disappearing</li>
+            <li>Form validation</li>
+            <li>Navigation between widgets</li>
+        </ul>
+
+        <pre class="code-block">
+// test/widget/counter_widget_test.dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';
+import 'package:my_app/main.dart';
+
+void main() {
+  testWidgets('tap + increments counter', (tester) async {
+    await tester.pumpWidget(MyApp());
+
+    expect(find.text('0'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
+
+    expect(find.text('1'), findsOneWidget);
+  });
+}
+    </pre>
+
+        <p><strong>Key APIs:</strong></p>
+        <ul>
+            <li><code>pumpWidget()</code> – load widget</li>
+            <li><code>tap()</code> – simulate interaction</li>
+            <li><code>pump()</code> – rebuild UI</li>
+            <li><code>pumpAndSettle()</code> – wait for animations</li>
+        </ul>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🌍 Integration Tests (End-to-End)</h2>
+        <p>
+            Integration tests simulate real user behavior on the full application,
+            including navigation, state changes, and API interactions.
+        </p>
+
+        <h3>📦 Setup</h3>
+        <pre class="code-block">
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+    </pre>
+
+        <pre class="code-block">
+// integration_test/app_test.dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:my_app/main.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('full app flow test', (tester) async {
+    await tester.pumpWidget(MyApp());
+
+    expect(find.text('0'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1'), findsOneWidget);
+  });
+}
+    </pre>
+
+        <p>
+            <strong>Run:</strong><br />
+            <code>flutter test integration_test</code>
+        </p>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>📁 Recommended Project Structure</h2>
+        <pre class="code-block">
+test/
+ ├── unit/
+ │    ├── auth_cubit_test.dart
+ │    └── math_utils_test.dart
+ ├── widget/
+ │    ├── login_form_test.dart
+ │    └── counter_test.dart
+integration_test/
+ └── app_test.dart
+    </pre>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🛠 Testing Tools</h2>
+        <ul>
+            <li><code>flutter_test</code> – unit & widget testing</li>
+            <li><code>test</code> – pure Dart testing</li>
+            <li><code>integration_test</code> – full app tests</li>
+            <li><code>mockito</code> / <code>mocktail</code> – mocking services</li>
+            <li><code>bloc_test</code> – testing Cubits & Blocs</li>
+        </ul>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🧠 Best Practices</h2>
+        <ul>
+            <li>Start with unit tests (fast + reliable)</li>
+            <li>Keep widget tests small and focused</li>
+            <li>Limit integration tests (slow)</li>
+            <li>Use <code>Key()</code> for testable widgets</li>
+            <li>Mock APIs and databases</li>
+            <li>Run tests in CI/CD pipelines</li>
+        </ul>
+    </section>
+
+    <hr />
+
+    <section>
+        <h2>🔗 Resources</h2>
+        <ul>
+            <li><a href="https://docs.flutter.dev/testing" target="_blank">Flutter Official Testing Docs</a></li>
+            <li><a href="https://pub.dev/packages/integration_test" target="_blank">integration_test</a></li>
+            <li><a href="https://pub.dev/packages/mockito" target="_blank">mockito</a></li>
+            <li><a href="https://pub.dev/packages/bloc_test" target="_blank">bloc_test</a></li>
+        </ul>
+    </section>
+
+</main>
+</body>
+</html>
